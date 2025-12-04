@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciclo do Sabor | Sustentabilidade e Economia</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Ciclo do Sabor</h1>
+            <img id="logo" src="img/logo.png" alt="Logo Ciclo do Sabor">
+            <nav>
+                <ul>
+                    <li><a href="#ofertas">Ofertas do Dia</a></li>
+                    <li><a href="#como-funciona">Como Funciona</a></li>
+                    <li><a href="#parceiros">Seja Parceiro</a></li>
+                    <li><a href="#sacola" class="icon-link">🛍️ Minha Sacola (0)</a></li> 
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="ofertas" class="ofertas">
+            <div class="container">
+                <h3>Ofertas Perto de Você</h3>
+                <div class="produtos">
+                    
+                    <article class="produto-card ">
+                        <img src="img/ChatGPT Image 3 de dez. de 2025, 22_02_03.png" alt="Sacola Surpresa">
+                        <h4>🎁 Sacola Surpresa Padaria Nema</h4>
+                        <p>Itens variados de panificação e doces.</p>
+                        <div class="precos">
+                            <span class="preco-antigo">R$ 45,00</span>
+                            <span class="preco-novo desconto">R$ 14,90</span>
+                        </div>
+                        <p class="validade">Retirada Hoje (18h-20h)</p>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </article>
+
+                    <article class="produto-card">
+                        <img src="img/ChatGPT Image 4 de dez. de 2025, 20_13_44.png" alt="Pão Integral">
+                        <h4>Pão Integral 12 Grãos</h4>
+                        <p>Fabricação Artesanal da Padaria Nema.</p>
+                        <div class="precos">
+                            <span class="preco-antigo">R$ 18,90</span>
+                            <span class="preco-novo desconto-alto">R$ 7,56</span> </div>
+                        <p class="validade-dias">Vence em 3 dias</p> 
+                        
+                        <div class="suporte-logistico">
+                            <button class="btn-suporte" id="btn-dicas">
+                                💡 Dicas de Uso Rápido
+                            </button>
+
+                        </div>
+                        
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </article>
+                    
+                    <article class="produto-card">
+                        <img src="img/Gemini_Generated_Image_ymo7f2ymo7f2ymo7.png" alt="Kit de Vegetais">
+                        <h4>Kit de Vegetais Orgânicos</h4>
+                        <p>Hortifrúti Sempre Verde</p>
+                        <div class="precos">
+                            <span class="preco-antigo">R$ 22,00</span>
+                            <span class="preco-novo">R$ 9,90</span>
+                        </div>
+                        <p class="validade-dias">Vence em 4 dias</p>
+                        <button class="btn-comprar">Adicionar ao Carrinho</button>
+                    </article>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <section id="como-funciona" class="funciona">
+             <div class="container">
+                <h2>Como Funciona o Ciclo do Sabor?</h2>
+                <ol>
+                    <li>Parceria: Estabelecimentos parceiros identificam produtos com validade próxima ou pequenos defeitos estéticos.</li>
+                    <li>Precificação Otimizada: O parceiro usa nosso painel para precificar o desconto ideal de forma rápida, garantindo o melhor retorno.</li>
+                    <li>Publicação Transparente: As ofertas são publicadas com o desconto e a validade exata em dias restantes.</li>
+                    <li>Compra Consciente: Você compra, visualiza dicas de consumo e retirada, e salva o alimento!</li>
+                </ol>
+            </div>
+        </section>
+        </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ciclo do Sabor. Todos os direitos reservados. | <a href="#">Política de Privacidade</a></p>
+        </div>
+    </footer>
+<div id="modal-dicas" class="modal">
+    <div class="modal-content">
+        <span class="fechar">&times;</span>
+        <h2>💡 Dicas de Uso Rápido — Pão Integral 12 Grãos</h2>
+
+        <h3> - Conservação Perto da Validade</h3>
+        <ul>
+            <li>Fatie o pão e congele imediatamente para durar até 30 dias.</li>
+            <li>Armazene na geladeira se for consumir em até 3 dias.</li>
+            <li>Evite deixar na embalagem aberta — use pote hermético.</li>
+        </ul>
+
+        <h3> - Como Aproveitar</h3>
+        <ul>
+            <li>Faça torradas rápidas na frigideira com azeite.</li>
+            <li>Use para sanduíches naturais ou bruschettas.</li>
+            <li>Fatie bem fino para virar “croutons” no forno.</li>
+        </ul>
+
+        <h3> - Receitas Rápidas</h3>
+        <ul>
+            <li>Bruschetta de tomate + manjericão.</li>
+            <li>Torrada com manteiga e mel.</li>
+            <li>Torrada com ricota + azeite + pimenta-do-reino.</li>
+        </ul>
+    </div>
+</div>
+
+    <script>
+    if (!localStorage.getItem("sacola")) {
+        localStorage.setItem("sacola", JSON.stringify([]));
+    }
+
+    function atualizarContadorSacola() {
+        const sacola = JSON.parse(localStorage.getItem("sacola"));
+        const contador = sacola.length;
+        document.querySelector(".icon-link").innerText = `🛍️ Minha Sacola (${contador})`;
+    }
+
+    atualizarContadorSacola(); 
+
+    function adicionarAoCarrinho(produto) {
+        const sacola = JSON.parse(localStorage.getItem("sacola"));
+        sacola.push(produto);
+        localStorage.setItem("sacola", JSON.stringify(sacola));
+
+        atualizarContadorSacola();
+        alert(`${produto.nome} foi adicionado à sacola!`);
+    }
+
+    document.querySelectorAll(".produto-card").forEach(card => {
+        const nome = card.querySelector("h4").innerText;
+        const preco = card.querySelector(".preco-novo")?.innerText || "R$ ?";
+        const botao = card.querySelector(".btn-comprar");
+
+        botao.addEventListener("click", () => {
+            adicionarAoCarrinho({ nome, preco });
+        });
+    });
+
+       const modal = document.getElementById("modal-dicas");
+    const btnDicas = document.getElementById("btn-dicas");
+    const fechar = document.querySelector(".fechar");
+
+    btnDicas.onclick = () => {
+        modal.style.display = "block";
+    };
+
+    fechar.onclick = () => {
+        modal.style.display = "none";
+    };
+
+    window.onclick = (event) => {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    };
+</script>
+
+</body>
+</html>
